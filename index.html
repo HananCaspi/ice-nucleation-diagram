@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The discovery system</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;grid-template-columns:320px minmax(0,1fr);font:16px/1.55 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1b2330;background:#fff}
+  aside{padding:32px 26px;border-right:1px solid #d9dde3;background:#f8f9fb}
+  h1{font-size:16px;margin:0 0 28px;color:#5b6472;font-weight:600}
+  h2{font-size:22px;line-height:1.3;margin:0 0 10px}
+  p{margin:0 0 14px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #b9c1cb;border-radius:6px;background:#fff;color:inherit;cursor:pointer}
+  button[aria-pressed=true]{background:#1b2330;border-color:#1b2330;color:#fff}
+  button:focus-visible{outline:3px solid #1f5ca8;outline-offset:2px}
+  ul{list-style:none;margin:18px 0 0;padding:0;font-size:14px;line-height:1.4}li{margin-bottom:8px;color:#5b6472}li b{color:#1b2330}
+  main{padding:20px;display:flex;align-items:center;overflow-x:auto}
+  main svg{display:block;width:100%;min-width:820px;max-height:calc(100vh - 40px)}
+  .node,.edge{cursor:pointer;outline:none;transition:opacity .15s}
+  svg.active .node:not(.rel),svg.active .edge:not(.rel){opacity:.22}
+  .edge.on .line{stroke-width:4}
+  .node.on>:is(rect,path,ellipse){stroke-width:4}
+  .node:focus-visible>:is(rect,path,ellipse){stroke-width:5}
+  .edge:focus-visible .line{stroke-width:5}
+  @media(max-width:900px){body{display:block}aside{position:sticky;top:0;z-index:1;border-right:0;border-bottom:1px solid #d9dde3;padding:16px 20px;max-height:46vh;overflow:auto}h1,nav{margin-bottom:10px}main{display:block}}
+  @media(prefers-reduced-motion:reduce){.node,.edge{transition:none}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>The discovery system</h1>
+  <nav aria-label="Highlight part of the diagram">
+    <button>Everything</button>
+    <button data-view="Improve the model">Improve the model</button>
+    <button data-view="Grow the lab">Grow the lab</button>
+    <button data-view="Experiment requests">Experiment requests</button>
+  </nav>
+  <div aria-live="polite"><h2 id="name"></h2><p id="text"></p><ul id="links"></ul></div>
+</aside>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 990" role="img" aria-label="Diagram of the planned discovery system. Every element and connection is described in descriptions.md.">
+<style>
+  text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:18px;font-weight:600;fill:#1b2330;text-anchor:middle}
+  .big{font-size:20px}.sub{font-size:14px;font-weight:400}.lab text,.leg text{font-size:16px;font-weight:400}
+  .leg text,.lab.l text{text-anchor:start}.lab.r text{text-anchor:end}
+  .h{fill:#fdeee9;stroke:#b93d20}.a{fill:#e8f0fc;stroke:#1f5ca8}.d{fill:#f3f4f6;stroke:#5b6472}
+  .h,.a,.d,.o{stroke-width:2}.o{fill:#fff;stroke:#b93d20}.i{fill:#fff;stroke:#1f5ca8;stroke-width:2}
+  .line{fill:none;stroke-width:2}.hit{fill:none;stroke:transparent;stroke-width:20;pointer-events:stroke}
+  .ea .line{stroke:#1f5ca8}.eh .line{stroke:#b93d20}.ed .line{stroke:#5b6472}
+  .ea text{fill:#1f5ca8}.eh text{fill:#b93d20}.ed text{fill:#5b6472}
+</style>
+<defs>
+  <marker id="ma" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10Z" fill="#1f5ca8"/></marker>
+  <marker id="mh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 5L0 10Z" fill="#b93d20"/></marker>
+  <marker id="md" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 5L0 10Z" fill="#5b6472"/></marker>
+</defs>
+<rect width="1600" height="990" fill="#fff"/>
+<g class="leg">
+  <rect class="h" x="991" y="67" width="30" height="24" rx="5"/><text x="1033" y="85">Human</text>
+  <rect class="a" x="1124" y="67" width="30" height="24" rx="5"/><text x="1165" y="85">AI</text>
+  <rect class="o" x="1222" y="65" width="34" height="28" rx="7"/><rect class="i" x="1226" y="69" width="26" height="20" rx="4"/><text x="1264" y="85">Human + AI</text>
+  <rect class="d" x="1398" y="67" width="30" height="24" rx="5"/><text x="1440" y="85">Data</text>
+</g>
+
+<rect x="265" y="197" width="825" height="481" rx="24" fill="#f7fafe" stroke="#1f5ca8" stroke-width="2" stroke-dasharray="9 7"/>
+<g class="node" data-label="Scaled lab"><rect class="o" x="30" y="478" width="211" height="362" rx="14"/><rect class="i" x="36" y="484" width="199" height="350" rx="9"/><text class="big" x="135" y="515">Scaled lab</text></g>
+<g class="edge ea lab l" data-label="Experiment manager → AI-aided setup planning" data-ends="Experiment manager|AI-aided setup planning" data-cap="can&#x27;t run yet" data-loops="Grow the lab" data-also=""><path class="hit" d="M805 816V874"/><path class="line" d="M805 816V874" marker-end="url(#ma)"/><text x="817" y="850">can't run yet</text></g>
+<g class="edge eh lab " data-label="AI-aided setup planning → Lab development execution" data-ends="AI-aided setup planning|Lab development execution" data-cap="development plans" data-loops="Grow the lab" data-also=""><path class="hit" d="M648 914H149Q135 914 135 900V771"/><path class="line" d="M648 914H149Q135 914 135 900V771" marker-end="url(#mh)"/><text x="395" y="904">development plans</text></g>
+<g class="edge eh lab l" data-label="Lab development execution → Experimentation" data-ends="Lab development execution|Experimentation" data-cap="extends" data-loops="Grow the lab" data-also=""><path class="hit" d="M135 684V621"/><path class="line" d="M135 684V621" marker-end="url(#mh)"/><text x="147" y="658">extends</text></g>
+<g class="edge ed lab " data-label="Scaled lab → Experiment manager" data-ends="Scaled lab|Experiment manager" data-cap="capabilities" data-loops="Grow the lab" data-also=""><path class="hit" d="M241 760H549"/><path class="line" d="M241 760H549" marker-end="url(#md)"/><text x="395" y="750">capabilities</text></g>
+<g class="edge ea lab " data-label="Experiment manager → Scaled lab" data-ends="Experiment manager|Scaled lab" data-cap="runs, monitors" data-loops="Improve the model" data-also="Experimentation"><path class="hit" d="M550 796H242"/><path class="line" d="M550 796H242" marker-end="url(#ma)"/><text x="395" y="820">runs, monitors</text></g>
+<g class="edge ed lab " data-label="Scaled lab → Scaled database" data-ends="Scaled lab|Scaled database" data-cap="results" data-loops="Improve the model" data-also="Experimentation"><path class="hit" d="M135 478V353Q135 339 149 339H323"/><path class="line" d="M135 478V353Q135 339 149 339H323" marker-end="url(#md)"/><text x="196" y="329">results</text></g>
+<g class="edge ed lab l" data-label="External database → Scaled database" data-ends="External database|Scaled database" data-cap="history" data-loops="" data-also=""><path class="hit" d="M383 118V277"/><path class="line" d="M383 118V277" marker-end="url(#md)"/><text x="395" y="164">history</text></g>
+<g class="edge ed lab " data-label="Scaled database → AI modeling" data-ends="Scaled database|AI modeling" data-cap="data" data-loops="Improve the model" data-also=""><path class="hit" d="M442 339H549"/><path class="line" d="M442 339H549" marker-end="url(#md)"/><text x="495" y="329">data</text></g>
+<g class="edge ea lab " data-label="AI modeling → General unified nucleation model" data-ends="AI modeling|General unified nucleation model" data-cap="builds" data-loops="Improve the model" data-also=""><path class="hit" d="M743 339H862"/><path class="line" d="M743 339H862" marker-end="url(#ma)"/><text x="802" y="329">builds</text></g>
+<g class="edge ea lab r" data-label="AI critic → General unified nucleation model" data-ends="AI critic|General unified nucleation model" data-cap="looks for failures" data-loops="Improve the model" data-also=""><path class="hit" d="M962 521V405"/><path class="line" d="M962 521V405" marker-end="url(#ma)"/><text x="950" y="468">looks for failures</text></g>
+<g class="edge ea lab " data-label="AI critic → AI modeling" data-ends="AI critic|AI modeling" data-cap="fix request" data-loops="Improve the model" data-also=""><path class="hit" d="M864 565H704Q690 565 690 551V395"/><path class="line" d="M864 565H704Q690 565 690 551V395" marker-end="url(#ma)"/><text x="780" y="555">fix request</text></g>
+<g class="edge ea lab " data-label="AI critic → Human quality critic" data-ends="AI critic|Human quality critic" data-cap="report" data-loops="Improve the model" data-also=""><path class="hit" d="M1060 546H1295"/><path class="line" d="M1060 546H1295" marker-end="url(#ma)"/><text x="1178" y="536">report</text></g>
+<g class="edge eh lab " data-label="Human quality critic → AI critic" data-ends="Human quality critic|AI critic" data-cap="feedback" data-loops="Improve the model" data-also=""><path class="hit" d="M1296 588H1061"/><path class="line" d="M1296 588H1061" marker-end="url(#mh)"/><text x="1178" y="612">feedback</text></g>
+<g class="edge eh lab " data-label="Human quality critic → General unified nucleation model" data-ends="Human quality critic|General unified nucleation model" data-cap="critiques" data-loops="Improve the model" data-also=""><path class="hit" d="M1296 339H1062"/><path class="line" d="M1296 339H1062" marker-end="url(#mh)"/><text x="1178" y="329">critiques</text></g>
+<g class="edge ea lab r" data-label="AI modeling → Experiment manager" data-ends="AI modeling|Experiment manager" data-cap="requests" data-loops="Improve the model|Experiment requests" data-also=""><path class="hit" d="M638 394V737"/><path class="line" d="M638 394V737" marker-end="url(#ma)"/><text x="626" y="560">requests</text></g>
+<g class="edge ea lab l" data-label="AI critic → Experiment manager" data-ends="AI critic|Experiment manager" data-cap="requests" data-loops="Improve the model|Experiment requests" data-also=""><path class="hit" d="M962 610V737"/><path class="line" d="M962 610V737" marker-end="url(#ma)"/><text x="974" y="648">requests</text></g>
+<g class="edge eh lab " data-label="Human quality critic → Experiment manager" data-ends="Human quality critic|Experiment manager" data-cap="requests" data-loops="Improve the model|Experiment requests" data-also=""><path class="hit" d="M1394 610V763Q1394 777 1380 777H1062"/><path class="line" d="M1394 610V763Q1394 777 1380 777H1062" marker-end="url(#mh)"/><text x="1228" y="767">requests</text></g>
+<g class="edge eh lab " data-label="Human quality critic → AI modeling" data-ends="Human quality critic|AI modeling" data-cap="fix request" data-loops="Improve the model" data-also=""><path class="hit" d="M1394 295V239Q1394 225 1380 225H704Q690 225 690 239V268"/><path class="line" d="M1394 295V239Q1394 225 1380 225H704Q690 225 690 239V268" marker-end="url(#mh)"/><text x="1178" y="215">fix request</text></g>
+<g class="node" data-label="External database"><rect class="d" x="285" y="40" width="196" height="78" rx="10"/><text x="383" y="85">External database</text></g>
+<g class="node" data-label="Scaled database"><path class="d" d="M324 293V385A59 15 0 0 0 442 385V293"/><ellipse cx="383" cy="293" rx="59" ry="15" fill="#fff" stroke="#5b6472" stroke-width="2"/><text x="383" y="343">Scaled</text><text x="383" y="365">database</text></g>
+<g class="node" data-label="AI modeling"><rect class="a" x="566" y="269" width="177" height="108" rx="10"/><rect class="a" x="558" y="277" width="177" height="108" rx="10"/><rect class="a" x="550" y="285" width="177" height="108" rx="10"/><text x="638.5" y="338">AI modeling</text><text class="sub" x="638.5" y="360">Scientific loop</text></g>
+<g class="node" data-label="General unified nucleation model"><rect x="863" y="275" width="198" height="129" rx="16" fill="#1f5ca8"/><text class="big" style="fill:#fff" x="962" y="314">General unified</text><text class="big" style="fill:#fff" x="962" y="338">nucleation model</text><text class="sub" style="fill:#fff" x="962" y="365">Simulation that predicts</text><text class="sub" style="fill:#fff" x="962" y="383">nucleation phenomena</text></g>
+<g class="node" data-label="AI critic"><rect class="a" x="864" y="521" width="196" height="89" rx="10"/><text x="962" y="563">AI critic</text><text class="sub" x="962" y="585">Adversarial</text></g>
+<g class="node" data-label="Human quality critic"><rect class="h" x="1296" y="295" width="196" height="315" rx="10"/><text x="1394" y="449">Human quality</text><text x="1394" y="471">critic</text></g>
+<g class="node" data-label="Experiment manager"><rect class="a" x="550" y="738" width="510" height="78" rx="10"/><text x="805" y="772">Experiment manager</text><text class="sub" x="805" y="796">Prioritizes requests, optimizes throughput, commands and monitors the lab</text></g>
+<g class="node" data-label="AI-aided setup planning"><rect class="o" x="648" y="875" width="314" height="77" rx="12"/><rect class="i" x="654" y="881" width="302" height="65" rx="8"/><text x="805" y="920">AI-aided setup planning</text></g>
+<g class="node" data-label="Experimentation"><rect class="a" x="51" y="532" width="168" height="88" rx="10"/><text x="135" y="573">Experimentation</text><text class="sub" x="135" y="595">Hardware</text></g>
+<g class="node" data-label="Lab development execution"><rect class="h" x="51" y="684" width="168" height="86" rx="10"/><text x="135" y="716">Lab development</text><text x="135" y="737">execution</text><text class="sub" x="135" y="757">Human team</text></g>
+</svg>
+
+</main>
+<script>
+const TEXTS = {
+ "Improve the model": "Lab results feed AI modeling, which builds the nucleation model. The critics look for failures, ask for fixes and request more experiments, which the manager runs in the lab.",
+ "Grow the lab": "Experiments that cannot run become a development plan. The human team extends the lab, the lab reports its new capabilities, and those experiments can then be run.",
+ "Experiment requests": "AI modeling, the AI critic and the human quality critic all send their requests to the experiment manager, which prioritizes them against what the lab can do.",
+ "Scaled lab": "Runs the nucleation experiments and keeps growing. It holds the experiment hardware and the team that extends it, and it tells the experiment manager what it can currently do.",
+ "Experimentation": "The hardware elements that carry out the nucleation experiments.",
+ "Lab development execution": "The people who extend the lab, following the development plans they receive. Their work opens up more experimental capabilities.",
+ "Experiment manager": "An AI program that receives every experiment request and the lab’s capabilities. It prioritizes experiments, optimizes throughput, monitors and terminates runs, and passes on what the lab cannot do.",
+ "AI-aided setup planning": "Turns the experiments the lab cannot run into a new lab development plan. If capacity is short, the plan adds more setups. If a type of experiment is missing, it adds a new kind of setup.",
+ "External database": "Data generated outside the lab, or already generated in the past.",
+ "Scaled database": "Collects the lab’s results together with external data, and supplies AI modeling.",
+ "AI modeling": "Takes the data and, through a scientific loop, creates the general unified nucleation model. It requests new experiments when it needs them.",
+ "General unified nucleation model": "The simulation model at the center of the loop. It is expected to predict different phenomena in nucleation. AI modeling builds it and both critics test it.",
+ "AI critic": "Tries to find where the nucleation model does not work. It requests experiments to test its hypotheses, asks AI modeling for fixes, and reports on how good the model is.",
+ "Human quality critic": "A person with two jobs: making sure the AI critic is good enough, and critiquing the nucleation model directly. They ask AI modeling for fixes and request their own validation experiments.",
+ "Experiment manager → AI-aided setup planning": "Experiments that cannot be conducted, because the lab lacks either the capacity or that type of experiment.",
+ "AI-aided setup planning → Lab development execution": "Lab development plans that tell the human team how to extend the lab.",
+ "Lab development execution → Experimentation": "New setups and new experimental capabilities.",
+ "Scaled lab → Experiment manager": "What the lab can currently do, so the manager knows which experiments are possible.",
+ "Experiment manager → Scaled lab": "Experiment requests, terminations, and monitoring of the lab’s execution.",
+ "Scaled lab → Scaled database": "Results from the lab’s experiments.",
+ "External database → Scaled database": "Outside and historical data.",
+ "Scaled database → AI modeling": "Lab results and external data for building the model.",
+ "AI modeling → General unified nucleation model": "Creates the model and refines it with each pass of the scientific loop.",
+ "AI critic → General unified nucleation model": "Adversarial testing to find where the model does not work.",
+ "AI critic → AI modeling": "A request to fix the model where the critic has found a problem.",
+ "AI critic → Human quality critic": "A quality report showing how good the nucleation model is.",
+ "Human quality critic → AI critic": "Feedback that keeps the AI critic good enough and doing its job.",
+ "Human quality critic → General unified nucleation model": "The quality critic’s own direct critique of the model.",
+ "Human quality critic → AI modeling": "A request to fix the model, based on the quality critic’s own direct critique.",
+ "AI modeling → Experiment manager": "New experiments needed to build the model.",
+ "AI critic → Experiment manager": "Experiments that validate a hypothesis about where the model works or fails.",
+ "Human quality critic → Experiment manager": "The quality critic’s own experiments for validating the model."
+};
+const svg = document.querySelector('main svg'), items = [...svg.querySelectorAll('[data-label]')];
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('nav button')];
+const INSIDE = {'Scaled lab': ['Experimentation', 'Lab development execution']};
+const edges = items.filter(g => g.dataset.ends).map(g => {
+  const [from, to] = g.dataset.ends.split('|');
+  return {g, from, to, also: g.dataset.also, cap: g.dataset.cap, loops: g.dataset.loops.split('|')};
+});
+let view = '', pinned = null;
+
+function paint(lit, names, selected) {
+  names = new Set(names);
+  lit.forEach(e => [e.from, e.to, e.also].forEach(n => names.add(n)));
+  // Keep a container visible whenever something inside it is.
+  for (const box in INSIDE) if (INSIDE[box].some(n => names.has(n))) names.add(box);
+  svg.classList.toggle('active', !!(selected || view));
+  items.forEach(g => {
+    g.classList.toggle('rel', g.dataset.ends ? lit.some(e => e.g === g) : names.has(g.dataset.label));
+    g.classList.toggle('on', g === selected);
+  });
+}
+function show(g) {
+  $('links').replaceChildren();
+  if (!g) {
+    paint(edges.filter(e => e.loops.includes(view)), [], null);
+    $('name').textContent = view || 'Explore the system';
+    $('text').textContent = view ? TEXTS[view] : 'Point at any box or arrow to see what it does and what it connects to. Click to keep it selected; click again or press Esc to clear.';
+    return;
+  }
+  const label = g.dataset.label;
+  $('name').textContent = label;
+  $('text').textContent = TEXTS[label];
+  if (g.dataset.ends) return paint(edges.filter(e => e.g === g), [], g);
+  const own = [label, ...(INSIDE[label] || [])];
+  const lit = edges.filter(e => [e.from, e.to, e.also].some(n => own.includes(n)));
+  paint(lit, own, g);
+  lit.forEach(e => {
+    const out = own.includes(e.from) || (e.also === label && e.from === 'Scaled lab');
+    const li = document.createElement('li'), b = document.createElement('b');
+    b.textContent = e.cap;
+    li.append(b, out ? ` to ${e.to}` : ` from ${e.from}`);
+    $('links').append(li);
+  });
+}
+const pin = g => { pinned = pinned === g ? null : g; show(pinned); };
+const at = e => e.target.closest('[data-label]');
+items.forEach(g => {
+  g.setAttribute('tabindex', '0');
+  g.setAttribute('role', 'button');
+  g.setAttribute('aria-label', g.dataset.label);
+});
+svg.removeAttribute('role');
+svg.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(at(e) || pinned); });
+svg.addEventListener('pointerleave', () => show(pinned));
+svg.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) show(at(e)); });
+svg.addEventListener('focusout', () => show(pinned));
+svg.addEventListener('click', e => pin(at(e)));
+svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && at(e)) { e.preventDefault(); pin(at(e)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; show(null); } });
+const choose = name => {
+  view = name; pinned = null;
+  buttons.forEach(b => b.setAttribute('aria-pressed', (b.dataset.view || '') === name));
+  show(null);
+};
+buttons.forEach(b => b.onclick = () => choose(b.dataset.view || ''));
+choose('');
+</script>
+</body>
+</html>
