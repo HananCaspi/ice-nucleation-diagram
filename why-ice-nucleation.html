@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why we chose heterogeneous ice nucleation</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1b2330;font:18px/1.6 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  main{max-width:920px;margin:0 auto;padding:64px 28px 96px}
+  h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:0 0 24px;max-width:18em;text-wrap:balance}
+  h2{font-size:27px;line-height:1.25;margin:56px 0 12px}
+  h3{font-size:20px;line-height:1.3;margin:36px 0 8px}
+  p,ul{max-width:68ch;margin:0 0 18px}
+  ul{padding-left:22px}li{margin-bottom:10px}
+  a{color:#1f5ca8;text-underline-offset:2px}
+  a:focus-visible{outline:3px solid #1f5ca8;outline-offset:2px}
+  blockquote{margin:32px 0;padding:24px 28px;background:#e8f0fc;border-radius:10px;font-size:22px;line-height:1.45;font-weight:600}
+  blockquote p{margin:0}
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:16px;line-height:1.5}
+  th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid #d9dde3}
+  thead th{color:#5b6472;font-size:14px}
+  tbody th{width:25%}td{width:37.5%}
+  .pick>*{background:#e8f0fc;border-bottom:0}.pick th{padding-left:14px}
+  @media(max-width:680px){
+    main{padding:36px 20px 64px}
+    thead{display:none}table,tbody,tr,th,td{display:block;width:auto!important}
+    tr{padding:16px 0;border-bottom:1px solid #d9dde3}th,td{border:0;padding:0 0 8px!important}
+    td::before{content:attr(data-label);display:block;color:#5b6472;font-size:14px}
+    .pick{background:#e8f0fc;padding:16px;border-radius:10px}
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Why we chose heterogeneous ice nucleation</h1>
+<p>We are building a simulation of a scientific discovery loop. The goal is to test whether an AI system can use experimental evidence to propose competing explanations, choose measurements that distinguish them, and revise its understanding when predictions fail. We chose heterogeneous ice nucleation because even a very accurate prediction of when water will freeze can leave the central scientific question unanswered.</p>
+<blockquote><p>Which properties of an ice-nucleating particle (INP) make ice more or less likely to form, and how do those properties act through the water at the particle surface?</p></blockquote>
+<h2>The scientific puzzle</h2>
+<p>Liquid water can remain liquid below its melting point. A solid surface can make it easier for a small cluster of water molecules to form a stable ice crystal. This process, heterogeneous ice nucleation, influences when clouds develop ice. It also matters wherever we want to initiate or delay freezing, from cryopreservation to materials processing.</p>
+<p>Knowing what a particle is made of tells us surprisingly little about where ice will first appear. In one study, synthesized amorphous silica produced no detectable heterogeneous freezing signal until the researchers milled it. In the same study, milled quartz lost almost all of its initial activity after prolonged aging in water under the conditions tested. <a href="https://doi.org/10.5194/acp-19-6035-2019">Kumar et al. (2019)</a></p>
+<p>Milling can simultaneously change exposed area, create defects and alter surface chemistry. A model could learn that freshly milled samples freeze at warmer temperatures and still fail to predict what happens if we change the chemistry while preserving the geometry. <strong>We want the discovery loop to identify which change matters, under what conditions, and what evidence would overturn that explanation.</strong></p>
+<h2>Why this problem over other aerosol questions?</h2>
+<p>We prioritized the opportunity to uncover a transferable physical mechanism. Finding the most effective particle for a particular application would answer a different question.</p>
+<table>
+  <thead><tr><th scope="col">Candidate</th><th scope="col">Why we considered it</th><th scope="col">Why we chose our starting point</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cloud droplet activation on soluble particles</th><td data-label="Why we considered it">Strong physical models and readily automated measurements</td><td data-label="Why we chose our starting point">For many common aerosols, size and hygroscopicity already provide useful predictions. Complex mixtures remain challenging, but the basic framework is well established. <a href="https://doi.org/10.5194/acp-18-2853-2018">Schmale et al. (2018)</a></td></tr>
+    <tr><th scope="row">Water condensation on insoluble surfaces</th><td data-label="Why we considered it">A close contender involving adsorption, wetting and confinement</td><td data-label="Why we chose our starting point">Ice adds a further question. What makes interfacial water organize into a crystal? We can study that step separately by starting with liquid water.</td></tr>
+    <tr><th scope="row">Ice formation from vapor under cirrus conditions</th><td data-label="Why we considered it">Directly relevant to atmospheric aerosols and rich in competing mechanisms</td><td data-label="Why we chose our starting point">In porous particles, water may condense, freeze inside a pore and then grow out of it. Any one of these steps can limit the appearance of visible ice. <a href="https://doi.org/10.5194/acp-20-9419-2020">David et al. (2020)</a> and <a href="https://doi.org/10.1103/PhysRevLett.120.165701">Campbell &amp; Christenson (2018)</a></td></tr>
+    <tr class="pick"><th scope="row">Immersion freezing</th><td data-label="Why we considered it">A particle is already immersed in supercooled liquid water.</td><td data-label="Why we chose our starting point">We can vary the surface, temperature and exposure time independently and observe many freezing events while avoiding uncertainty about whether liquid water was present.</td></tr>
+  </tbody>
+</table>
+<h3>Why start with immersion rather than deposition?</h3>
+<p>In a deposition-mode experiment, seeing ice appear on a particle does not tell us whether it formed directly from vapor or whether water first condensed and froze inside a pore. With immersion, liquid water is present from the outset. We can therefore ask more directly how a change in surface chemistry or geometry affects freezing, and test our explanation by varying the cooling rate or the time spent at a fixed temperature.</p>
+<p>We would treat deposition as a follow-up experiment. Researchers have found that different sites on the same mineral surfaces can initiate ice formation in immersion and vapor experiments. Transfer to cirrus conditions would therefore be a separate scientific test. <a href="https://doi.org/10.1073/pnas.2022859118">Holden et al. (2021)</a></p>
+<h2>Why a discovery loop could help</h2>
+<p>Imagine two populations of particles that produce nearly identical freezing curves during a cooling experiment. In one population, many similar surface regions each have a small chance of initiating ice. In the other, a few exceptional defects dominate. The same fraction of droplets may freeze at each temperature even though the underlying surfaces behave differently.</p>
+<p>An informative next experiment depends on what remains ambiguous.</p>
+<ul>
+  <li><strong>Repeat freezing on the same particles.</strong> Does the same subset consistently freeze first? Does ice start at the same locations? Controls should check whether cycling changes the surfaces.</li>
+  <li><strong>Change the temperature history.</strong> Can a model fitted to a cooling ramp predict waiting times at constant temperature and freezing under a different cooling rate?</li>
+  <li><strong>Alter one surface property at a time.</strong> If two surfaces have similar average wettability but different spatial arrangements of water-binding groups, does their freezing behavior diverge?</li>
+</ul>
+<p>These explanations can coexist. A rare defect can itself nucleate ice stochastically. The challenge is to estimate how much variation comes from differences between surfaces and how much remains when the same surface is tested repeatedly.</p>
+<p>This is where a dedicated automated laboratory could add scientific value. It could link surface characterization, preparation history, repeated freezing measurements and the location of the first visible ice on the same specimens. Without those links, collecting more freezing curves may leave the competing explanations equally plausible.</p>
+<h2>What would count as progress in the simulation?</h2>
+<p>A useful first demonstration would give the loop several simulated worlds that agree on the initial observations but differ in the mechanism that produced them. With a fixed experimental budget, can the loop choose a measurement that separates those worlds, predict the result of a new surface treatment, and recognize when the available measurements cannot resolve the ambiguity?</p>
+<p>We should compare its choices with a predefined experimental plan using the same budget. A particularly valuable outcome would be identifying a missing measurement that changes which laboratory we would build.</p>
+<p>Recovering a mechanism encoded in a simulator validates the discovery strategy within that simulator. Establishing how real particles nucleate ice will require independent experimental tests. The purpose of starting in simulation is to learn which tests are worth running.</p>
+</main>
+</body>
+</html>
